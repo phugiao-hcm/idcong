@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ID+ | Kiến trúc & xây dựng</title>
+<meta name="description" content="ID+ là đơn vị thiết kế và xây dựng tại Bình Dương, theo đuổi sự hài hòa giữa bản sắc con người, giá trị kiến trúc và chất lượng công trình.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&display=swap" rel="stylesheet">
+<style>
+:root{--bone:#ECEDE8;--paper:#F8F8F5;--ink:#1F2629;--mut:#5E6769;--line:#CDD0C8;--brass:#A9843F;--ease:cubic-bezier(.2,.7,.2,1);--h:72px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body.lock{overflow:hidden}
+body{font:400 17px/1.75 'Be Vietnam Pro',system-ui,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Newsreader',Georgia,serif;font-weight:300;line-height:1.1;letter-spacing:-.015em}
+h1{font-size:clamp(2.7rem,7.5vw,6rem)}h2{font-size:clamp(1.9rem,4.2vw,3.1rem)}h3{font-size:1.45rem;font-weight:400}
+p{max-width:62ch}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.wrap{max-width:1180px;margin:auto;padding:0 clamp(20px,4vw,48px)}
+section{padding:clamp(64px,10vw,124px) 0}
+.alt{background:var(--bone)}
+.mut{color:var(--mut)}
+.sm{font-size:.9rem}
+/* header */
+header{position:sticky;top:0;z-index:50;height:var(--h);background:rgba(248,248,245,.92);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .4s,box-shadow .4s}
+header.sc{border-color:var(--line)}
+header .wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
+.logo{font:400 1.9rem 'Newsreader',serif;letter-spacing:-.02em}.logo b{font-weight:300;color:var(--brass)}
+nav ul{list-style:none;display:flex;gap:34px;align-items:center}
+nav a{position:relative;font-size:.95rem;padding:6px 0;display:inline-block}
+nav a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+nav a:hover::after,nav a.on::after{transform:scaleX(1)}
+.dd{position:relative}
+.dd ul{position:absolute;top:100%;left:-18px;display:block;background:var(--paper);border:1px solid var(--line);padding:10px 18px;min-width:190px;opacity:0;visibility:hidden;transform:translateY(8px);transition:.35s var(--ease)}
+.dd li{padding:5px 0}
+.dd:hover ul,.dd:focus-within ul{opacity:1;visibility:visible;transform:none}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;position:relative}
+.burger i{position:absolute;left:10px;right:10px;height:1.5px;background:var(--ink);transition:.4s var(--ease)}
+.burger i:nth-child(1){top:16px}.burger i:nth-child(2){top:27px}
+.open .burger i:nth-child(1){top:21px;transform:rotate(45deg)}.open .burger i:nth-child(2){top:21px;transform:rotate(-45deg)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;font:500 .95rem 'Be Vietnam Pro',sans-serif;padding:15px 30px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;transition:.4s var(--ease)}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink)}.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.btn.lt{background:var(--paper);color:var(--ink);border-color:var(--paper)}.btn.lt:hover{background:transparent;color:var(--paper)}
+.lnk{display:inline-flex;gap:10px;border-bottom:1px solid var(--ink);padding-bottom:3px;font-weight:500;transition:gap .4s var(--ease),color .3s}
+.lnk:hover{gap:18px;color:var(--brass);border-color:var(--brass)}
+.row{display:flex;gap:16px;flex-wrap:wrap;margin-top:32px}
+/* image placeholders: replace with <img> */
+.ph{position:relative;overflow:hidden;background:linear-gradient(135deg,#8E968F,#5D6965);display:grid;place-items:end start;color:rgba(255,255,255,.85);font-size:.82rem;padding:16px;min-height:200px}
+.ph::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 2px,transparent 2px 46px);transition:transform 1.2s var(--ease)}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.28))}
+.ph span{position:relative;z-index:1}
+.ph.t2{background:linear-gradient(135deg,#9A9784,#69665A)}.ph.t3{background:linear-gradient(135deg,#7D8A92,#4F5C63)}
+a:hover>.ph::before{transform:scale(1.08)}
+.ph.r43{aspect-ratio:4/3}.ph.r32{aspect-ratio:3/2}.ph.r169{aspect-ratio:16/9}
+/* hero */
+.hero{min-height:calc(100svh - var(--h));min-height:calc(100vh - var(--h));padding:0;display:grid;color:#fff;position:relative}
+.hero .ph{position:absolute;inset:0;min-height:0}
+.hero .ph::before{background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 2px,transparent 2px 72px)}
+.hero .ph::after{background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.55))}
+.hero .wrap{position:relative;z-index:2;align-self:end;padding-bottom:clamp(48px,9vh,110px);width:100%}
+.hero.sm2{min-height:60vh}
+.hero h1{margin-bottom:28px;animation:up 1.1s var(--ease) .15s both}
+.hero .btn,.hero p{animation:up 1.1s var(--ease) .45s both}
+@keyframes up{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+/* layout helpers */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:start}
+.two.n{grid-template-columns:5fr 7fr}
+.lab{display:block;margin-bottom:18px;color:var(--brass);font-weight:500;font-size:.9rem}
+.stack>*+*{margin-top:1.4em}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{display:block}.card .ph{margin-bottom:18px}.card h3{transition:color .3s}.card:hover h3{color:var(--brass)}
+.gal{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:auto auto;gap:28px}
+.gal .card:first-child{grid-row:span 2}.gal .card:first-child .ph{aspect-ratio:auto;height:calc(100% - 78px);min-height:320px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:48px}
+/* accordion */
+.acc{border-top:1px solid var(--line)}
+.acc button{width:100%;display:flex;gap:24px;align-items:baseline;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:26px 0;cursor:pointer;color:inherit;font:300 clamp(1.4rem,3vw,2.1rem)/1.2 'Newsreader',serif;transition:color .3s,padding .4s var(--ease)}
+.acc button:hover{color:var(--brass);padding-left:10px}
+.acc button em{font:500 .85rem 'Be Vietnam Pro';font-style:normal;color:var(--brass);min-width:28px}
+.acc button::after{content:"+";margin-left:auto;font:300 1.8rem/1 'Be Vietnam Pro';transition:transform .4s var(--ease)}
+.acc button[aria-expanded=true]::after{transform:rotate(45deg)}
+.pn{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.pn.o{grid-template-rows:1fr}.pn>div{overflow:hidden}.pn p{padding:22px 0 30px 52px;color:var(--mut)}
+/* differentiators */
+.dif{display:grid;grid-template-columns:200px 1fr;gap:clamp(20px,4vw,60px);padding:36px 0;border-top:1px solid var(--line)}
+.dif:last-child{border-bottom:1px solid var(--line)}
+.dif .n{font:300 clamp(2.4rem,5vw,4rem)/1 'Newsreader',serif;color:var(--brass)}
+.dif h3{margin-bottom:10px}
+.big{font:300 clamp(5rem,16vw,13rem)/.9 'Newsreader',serif;letter-spacing:-.04em}
+.big b{color:var(--brass);font-weight:300}
+.vals{display:grid;grid-template-columns:repeat(3,1fr)}
+.vals div{padding:28px 28px 40px 0;border-top:1px solid var(--ink)}
+.vals div+div{padding-left:28px;border-left:1px solid var(--line)}
+.vals small{color:var(--brass);font-weight:500}
+.vals h3{font-size:clamp(2.2rem,5vw,3.8rem);margin-top:60px}
+/* forms */
+form{display:grid;gap:22px}
+.f{display:grid;gap:6px}
+.f label{font-size:.9rem;font-weight:500}
+.f input,.f textarea{font:inherit;padding:13px 0;border:0;border-bottom:1px solid var(--ink);background:transparent;color:inherit;border-radius:0;transition:border-color .3s,padding .3s}
+.f input:focus,.f textarea:focus{outline:0;border-color:var(--brass);padding-left:8px}
+.f textarea{min-height:110px;resize:vertical}
+.f .er{color:#A33A2B;font-size:.84rem;min-height:1.2em}
+.f.bad input{border-color:#A33A2B}
+.ok{padding:32px;border:1px solid var(--brass);animation:up .7s var(--ease)}
+.info dt{font-weight:500;margin-top:22px}.info dd{color:var(--mut)}
+.info a:hover{color:var(--brass)}
+.info{margin-bottom:28px}
+.bc{font-size:.9rem;color:var(--mut);margin-bottom:24px}.bc a:hover{color:var(--brass)}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:32px 0}
+.meta small{display:block;color:var(--mut)}
+/* footer */
+footer{background:var(--ink);color:#D8DBD5;padding:72px 0 36px}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1.5fr 1fr;gap:40px}
+footer .logo{color:#fff;font-size:2.4rem}
+footer ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px}
+footer a{transition:color .3s}footer a:hover{color:var(--brass)}
+footer small{grid-column:1/-1;border-top:1px solid #3a4448;padding-top:24px;color:#8c9599}
+/* page + reveal */
+#app{animation:fade .6s var(--ease)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:980px){
+ .burger{display:block}
+ header{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--paper)}
+ nav{position:fixed;top:var(--h);left:0;right:0;bottom:0;background:var(--paper);padding:16px clamp(20px,4vw,48px) 48px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;opacity:0;visibility:hidden;transform:translateY(-14px);transition:opacity .35s var(--ease),transform .5s var(--ease),visibility 0s linear .5s}
+ .open nav{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+ nav>ul>li{opacity:0;transform:translateY(16px);transition:opacity .4s var(--ease),transform .5s var(--ease)}
+ .open nav>ul>li{opacity:1;transform:none;transition-delay:calc(.08s + var(--i,0)*.06s)}
+ nav>ul>li:nth-child(2){--i:1}nav>ul>li:nth-child(3){--i:2}nav>ul>li:nth-child(4){--i:3}nav>ul>li:nth-child(5){--i:4}
+ nav ul{flex-direction:column;align-items:flex-start;gap:0}
+ nav li{width:100%;border-bottom:1px solid var(--line)}
+ nav a{font:300 1.7rem 'Newsreader',serif;padding:16px 0}
+ .dd ul{position:static;opacity:1;visibility:visible;transform:none;border:0;padding:0 0 12px 16px}
+ .dd li{border:0;padding:0}.dd ul a{font:400 1rem 'Be Vietnam Pro',sans-serif;padding:8px 0}
+ .two,.two.n,.gal,.grid3,footer .wrap{grid-template-columns:1fr}
+ .gal .card:first-child{grid-row:auto}.gal .card:first-child .ph{height:auto;aspect-ratio:4/3;min-height:0}
+ .grid3{gap:36px}
+}
+@media(max-width:640px){
+ body{font-size:16px}
+ .vals{grid-template-columns:1fr}.vals div,.vals div+div{padding:24px 0 32px;border-left:0}.vals h3{margin-top:24px}
+ .dif{grid-template-columns:1fr;gap:8px}
+ .meta{grid-template-columns:1fr;gap:14px}
+ .pn p{padding-left:0}
+ .btn{width:100%;justify-content:center}
+ .head{margin-bottom:32px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header id="hd"><div class="wrap">
+ <a href="#/" class="logo" aria-label="ID+ trang chủ">ID<b>+</b></a>
+ <button class="burger" id="bg" aria-label="Mở menu" aria-expanded="false"><i></i><i></i></button>
+ <nav aria-label="Điều hướng chính"><ul>
+  <li><a href="#/" data-r="">Trang chủ</a></li>
+  <li class="dd"><a href="#/ban-sac" data-r="ban-sac doi-ngu">Về chúng tôi</a>
+   <ul><li><a href="#/ban-sac" data-r="ban-sac">Bản sắc ID+</a></li><li><a href="#/doi-ngu" data-r="doi-ngu">Đội ngũ</a></li></ul></li>
+  <li><a href="#/du-an" data-r="du-an">Dự án</a></li>
+  <li><a href="#/dich-vu" data-r="dich-vu">Dịch vụ</a></li>
+  <li><a href="#/lien-he" data-r="lien-he">Liên hệ</a></li>
+ </ul></nav>
+</div></header>
+<main id="app"></main>
+<footer><div class="wrap">
+ <div><div class="logo">ID<b>+</b></div><p>Kiến trúc &amp; xây dựng</p></div>
+ <div><p>256 Thích Quảng Đức, P. Thủ Dầu Một, TP. Hồ Chí Minh</p><p><a href="tel:0966680522">0966 680 522</a> · <a href="mailto:kientrucxaydung@idcong.vn">kientrucxaydung@idcong.vn</a></p></div>
+ <ul><li><a href="#" target="_blank" rel="noopener">Facebook</a></li><li><a href="#" target="_blank" rel="noopener">YouTube</a></li><li><a href="#" target="_blank" rel="noopener">TikTok</a></li><li><a href="#" target="_blank" rel="noopener">Pinterest</a></li></ul>
+ <small>© <span id="yr"></span> ID+ Kiến trúc &amp; xây dựng</small>
+</div></footer>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const MAP='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('256 Thích Quảng Đức, Thủ Dầu Một, Bình Dương');
+const PR=[1,2,3].map(i=>({id:i,n:'[Tên dự án]',t:'[Loại hình / trạng thái]',c:['','t2','t3'][i-1]}));
+const ph=(l,c='',x='')=>`<div class="ph ${c} ${x}"><span>${l}</span></div>`;
+const card=(p,x='r43')=>`<a class="card" href="#/du-an/${p.id}">${ph('Ảnh dự án',p.c,x)}<h3>${p.n}</h3><p class="mut sm">${p.t}</p></a>`;
+const cta=(a,b)=>`<div class="row"><a class="btn" href="#/dich-vu">Xem dịch vụ</a><a class="btn ghost" href="#/du-an">Xem dự án</a></div>`;
+const field=(id,l,t='text',req=1)=>`<div class="f"><label for="${id}">${l}${req?' *':''}</label><input id="${id}" name="${id}" type="${t}" ${req?'required':''} autocomplete="${{ten:'name',sdt:'tel',email:'email'}[id]||'off'}"><span class="er" aria-live="polite"></span></div>`;
+const form=()=>`<form class="lead" novalidate><h2 style="margin-bottom:8px">Đăng ký tư vấn</h2><p class="mut">Chia sẻ nhu cầu của bạn với ID+</p>
+ ${field('ten','Tên khách hàng')}${field('sdt','Số điện thoại','tel')}${field('email','Email','email')}
+ <div class="f"><label for="nd">Nội dung</label><textarea id="nd" name="nd"></textarea></div>
+ <div><button class="btn" type="submit">Liên hệ</button></div></form>`;
+
+const pages={
+'':()=>`
+<section class="hero"><div class="ph"><span>Ảnh kiến trúc hero</span></div><div class="wrap"><h1>Kiến tạo bản sắc</h1><a class="btn lt" href="#/du-an">Khám phá dự án</a></div></section>
+<section><div class="wrap two n rv"><div><span class="lab">Về ID+</span><h2>Kiến tạo bằng sự chuyên tâm</h2></div>
+ <div class="stack"><p>ID+ là đơn vị thiết kế và xây dựng tại Bình Dương, theo đuổi sự hài hòa giữa bản sắc con người, giá trị kiến trúc và chất lượng công trình.</p>
+ <p>Bằng sự chuyên tâm trong thiết kế và trách nhiệm trong xây dựng, chúng tôi mong muốn tạo nên những không gian phù hợp với cách mỗi người sống và có giá trị lâu dài theo thời gian.</p>
+ <a class="lnk" href="#/ban-sac">Khám phá ID+ <span>→</span></a></div></div></section>
+<section class="alt"><div class="wrap rv"><div class="head"><h2>Dự án nổi bật</h2><a class="lnk" href="#/du-an">Xem tất cả dự án <span>→</span></a></div>
+ <div class="two">${card(PR[0],'r43')}${card(PR[1],'r43')}</div></div></section>
+<section><div class="wrap two n rv"><h2>Từ bản sắc đến hiện thực</h2><div>
+ <div class="acc" style="margin-bottom:36px">${['Xây nhà trọn gói','Thiết kế kiến trúc & nội thất','Thi công nội thất'].map((s,i)=>`<a href="#/dich-vu" style="display:flex;gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line);font:300 1.7rem/1.2 Newsreader,serif"><em style="font:500 .85rem 'Be Vietnam Pro';font-style:normal;color:var(--brass)">0${i+1}</em>${s}</a>`).join('')}</div>
+ <a class="lnk" href="#/dich-vu">Tìm hiểu dịch vụ <span>→</span></a></div></div></section>`,
+
+'ban-sac':()=>`
+<section class="hero sm2"><div class="ph t2"><span>Chi tiết kiến trúc (ảnh crop từ dự án)</span></div><div class="wrap"><span class="lab" style="color:#fff">Bản sắc ID+</span><h1>Từ bản sắc con người<br>đến bản sắc không gian</h1></div></section>
+<section><div class="wrap rv"><p style="font:300 clamp(1.3rem,2.6vw,1.9rem)/1.55 Newsreader,serif;max-width:46ch">Mỗi ngôi nhà là một biểu hiện của bản sắc gia chủ. Vì vậy, mỗi thiết kế ID+ bắt đầu từ việc tìm hiểu con người, từ những thói quen trong đời sống thường nhật đến những mong muốn về không gian sống trong tương lai. Niềm tin ấy là khởi nguồn cho tên gọi ID+ và cũng là tinh thần xuyên suốt hành trình làm nghề của chúng tôi.</p></div></section>
+<section class="alt"><div class="wrap two rv"><div><span class="lab">Ý nghĩa tên gọi</span><div class="big">ID</div><h2 style="margin-top:12px">Identity | Bản sắc</h2></div>
+ <div class="stack"><p>Mỗi ngôi nhà mang trong mình bản sắc của những người sống ở đó. Từ cách tổ chức không gian, lựa chọn vật liệu đến những chi tiết kiến trúc, tất cả đều có thể trở thành ngôn ngữ biểu đạt lối sống, cá tính và quan niệm thẩm mỹ của gia chủ.</p>
+ <p>Lựa chọn Identity làm tên gọi, chúng tôi mong muốn lấy bản sắc gia chủ làm nền tảng cho mỗi thiết kế. Đó cũng là cách ID+ từng bước tạo dựng bản sắc thương hiệu của mình trong lĩnh vực kiến trúc và xây dựng tại Bình Dương.</p></div></div></section>
+<section><div class="wrap two rv"><div><div class="big"><b>+</b></div><h2 style="margin-top:12px">Những giá trị được bồi đắp</h2></div>
+ <div class="stack"><p>Dấu “+” thể hiện tinh thần luôn hướng đến những giá trị tốt đẹp hơn dành cho khách hàng.</p>
+ <p>Đó là sự chỉn chu hơn trong từng giải pháp thiết kế, sự vững chắc trong chất lượng xây dựng, sự an tâm trong suốt quá trình đồng hành và những trải nghiệm sống trọn vẹn hơn khi công trình đi vào sử dụng.</p>
+ <p>Với chúng tôi, mỗi giá trị được bồi đắp cho công trình cũng là một phần làm nên bản sắc của ID+.</p></div></div></section>
+<section class="alt"><div class="wrap rv">${cta()}</div></section>`,
+
+'doi-ngu':()=>`
+<section><div class="wrap rv"><span class="lab">Giá trị cốt lõi</span><h2 style="margin-bottom:56px">Những giá trị chúng tôi luôn theo đuổi</h2>
+ <div class="vals">${['Chính trực','Sáng tạo','Bền vững'].map((v,i)=>`<div><small>0${i+1}</small><h3>${v}</h3></div>`).join('')}</div></div></section>
+<section class="alt"><div class="wrap rv"><div class="two"><h2>Những con người làm nên<br>bản sắc ID+</h2>
+ <p>ID+ là nơi hội tụ những con người mang bản sắc, thế mạnh và góc nhìn khác nhau, cùng gặp gỡ ở một quan điểm làm nghề: chính trực trong hành động, sáng tạo trong tư duy và bền vững trong những giá trị tạo dựng.</p></div>
+ <div style="margin-top:56px">${ph('Ảnh tập thể ID+','t3','r169')}</div>${cta()}</div></section>`,
+
+'du-an':()=>`
+<section><div class="wrap"><div class="head rv"><div><span class="lab">Dự án</span><h1 style="font-size:clamp(2.2rem,5.5vw,4.2rem)">Khám phá các công trình của ID+</h1></div></div>
+ <div class="gal rv">${PR.map((p,i)=>card(p,i?'r32':'')).join('')}</div>
+ <div class="row"><a class="btn" href="#/lien-he">Liên hệ ID+</a></div></div></section>`,
+
+'dich-vu':()=>{const S=['Xây nhà trọn gói','Thiết kế kiến trúc và nội thất','Thi công nội thất'];
+const D=[['','Bản sắc trong cách chúng tôi làm nghề'],
+['Thiết kế chuyên tâm','Mỗi thiết kế được hình thành từ sự thấu hiểu lối sống, sở thích, thói quen sinh hoạt và quan niệm thẩm mỹ của gia chủ. Chúng tôi hướng đến những không gian mà ở đó, mỗi người có thể tìm thấy bản sắc của chính mình.'],
+['Thẩm mỹ xuyên suốt từ thiết kế đến thi công','Với ID+, thẩm mỹ bắt đầu từ cách tổ chức mặt bằng công năng, tỷ lệ kiến trúc, giải pháp kết cấu và được tiếp nối trong từng chi tiết thi công, hoàn thiện. Sự chỉn chu ở mỗi giai đoạn góp phần tạo nên tính hài hòa của tổng thể công trình.'],
+['Chất lượng thi công có cơ sở kiểm chứng','Với hệ thống <b style="color:var(--brass);font-weight:500">55+</b> tiêu chuẩn thi công, ID+ đặt ra những căn cứ cụ thể để kiểm tra, đánh giá và kiểm soát chất lượng công trình trong quá trình xây dựng.'],
+['Kết nối trực tiếp từ thiết kế đến sản xuất','Thông qua đối tác xưởng nội thất, ID+ phối hợp lựa chọn vật liệu, triển khai sản xuất và hoàn thiện, đảm bảo tính đồng nhất với thiết kế và tối ưu chi phí nhờ hạn chế các khâu trung gian.'],
+['Đồng hành cả sau khi bàn giao','Sự đồng hành của ID+ được duy trì từ những trao đổi đầu tiên đến khi công trình đi vào sử dụng. Trong <b style="color:var(--brass);font-weight:500">3 năm</b> sau bàn giao, chúng tôi chủ động kiểm tra và bảo trì hệ thống điện, nước, chống thấm định kỳ mỗi năm một lần trước mùa mưa, góp phần duy trì chất lượng công trình theo thời gian.']];
+return `
+<section class="hero sm2"><div class="ph"><span>Ảnh kiến trúc / thi công</span></div><div class="wrap"><h1>Dịch vụ của chúng tôi</h1></div></section>
+<section><div class="wrap rv"><h2 style="margin-bottom:48px">Từ bản sắc đến hiện thực</h2>
+ <div class="acc">${S.map((s,i)=>`<div><button aria-expanded="false" aria-controls="p${i}" id="b${i}"><em>0${i+1}</em>${s}</button><div class="pn" id="p${i}" role="region" aria-labelledby="b${i}"><div><p>Mô tả phạm vi dịch vụ sẽ được bổ sung khi ID+ chốt nội dung.</p></div></div></div>`).join('')}</div></div></section>
+<section class="alt"><div class="wrap"><h2 class="rv" style="margin-bottom:48px">${D[0][1]}</h2>
+ ${D.slice(1).map((d,i)=>`<div class="dif rv"><div class="n">0${i+1}</div><div><h3>${d[0]}</h3><p class="mut">${d[1]}</p></div></div>`).join('')}</div></section>
+<section><div class="wrap two n rv"><div><span class="lab">Liên hệ</span></div><div style="max-width:560px">${form()}</div></div></section>
+<section class="alt"><div class="wrap rv"><div class="head"><h2>Dự án nổi bật</h2><a class="lnk" href="#/du-an">Xem dự án <span>→</span></a></div><div class="two">${card(PR[0])}${card(PR[1])}</div></div></section>`},
+
+'lien-he':()=>`
+<section><div class="wrap"><div class="rv" style="margin-bottom:64px"><span class="lab">Liên hệ ID+</span><h1 style="font-size:clamp(2.4rem,6vw,4.8rem)">Bắt đầu hành trình<br>kiến tạo bản sắc</h1></div>
+ <div class="two rv"><div><h3 style="margin-bottom:8px">Thông tin liên hệ</h3><dl class="info">
+  <dt>Hotline</dt><dd><a href="tel:0966680522">0966 680 522</a></dd>
+  <dt>Email</dt><dd><a href="mailto:kientrucxaydung@idcong.vn">kientrucxaydung@idcong.vn</a></dd>
+  <dt>Website</dt><dd><a href="https://idcong.vn" target="_blank" rel="noopener">idcong.vn</a></dd>
+  <dt>Địa chỉ</dt><dd>256 Thích Quảng Đức, P. Thủ Dầu Một, TP. Hồ Chí Minh</dd></dl>
+  <a class="lnk" href="${MAP}" target="_blank" rel="noopener">Xem trên Google Maps <span>→</span></a>
+  <p class="mut sm" style="margin-top:28px"><a href="#" target="_blank" rel="noopener">Facebook</a> · <a href="#" target="_blank" rel="noopener">YouTube</a> · <a href="#" target="_blank" rel="noopener">TikTok</a> · <a href="#" target="_blank" rel="noopener">Pinterest</a></p></div>
+  <div>${form()}</div></div>
+ <a class="rv" href="${MAP}" target="_blank" rel="noopener" style="display:block;margin-top:72px">${ph('Bản đồ / vị trí văn phòng · bấm để mở Google Maps','t3','r169')}</a></div></section>`
+};
+function detail(id){const p=PR.find(x=>x.id==id)||PR[0];return `
+<section><div class="wrap"><p class="bc"><a href="#/du-an">Dự án</a> / ${p.n}</p><h1 style="font-size:clamp(2.4rem,6vw,4.6rem)">${p.n}</h1>
+ <div style="margin-top:40px">${ph('Ảnh hero dự án',p.c,'r169')}</div>
+ <div class="two n" style="margin-top:56px"><div><h2>Thông tin dự án</h2>
+ <div class="meta" style="grid-template-columns:1fr"><div><small>Loại hình</small>[Thông tin]</div><div><small>Địa điểm</small>[Thông tin]</div><div><small>Trạng thái</small>[Thông tin]</div></div></div>
+ <p class="mut">[Đoạn mô tả ngắn: nhu cầu gia chủ, ý tưởng thiết kế và giải pháp nổi bật. Chỉ sử dụng thông tin đã xác nhận.]</p></div>
+ <div class="two" style="margin-top:56px">${ph('Ảnh 02','t2','r43')}${ph('Ảnh 03','t3','r43')}</div>
+ <div class="row"><a class="btn ghost" href="#/du-an">Xem tất cả dự án</a><a class="btn" href="#/lien-he">Liên hệ ID+</a></div></div></section>`}
+
+const TT={'':'ID+ | Kiến trúc & xây dựng','ban-sac':'Bản sắc ID+','doi-ngu':'Đội ngũ | ID+','du-an':'Dự án | ID+','dich-vu':'Dịch vụ | ID+','lien-he':'Liên hệ | ID+'};
+const app=$('#app'),hd=$('#hd');
+function go(){
+ const [k='',id]=location.hash.replace(/^#\/?/,'').split('/');
+ const key=pages[k]?k:'';
+ app.style.animation='none';app.offsetHeight;app.style.animation='';
+ app.innerHTML=(key==='du-an'&&id)?detail(id):pages[key]();
+ document.title=(key==='du-an'&&id)?'[Tên dự án] | ID+':TT[key];
+ window.scrollTo({top:0,behavior:'instant'});
+ $$('nav a[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r.split(' ').includes(key)));
+ menu(false);
+ bind();
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+function bind(){
+ $$('.rv').forEach(el=>io.observe(el));
+ $$('.acc button').forEach(b=>b.onclick=()=>{const o=b.getAttribute('aria-expanded')!=='true';
+  $$('.acc button').forEach(x=>{x.setAttribute('aria-expanded','false');$('#'+x.getAttribute('aria-controls')).classList.remove('o')});
+  b.setAttribute('aria-expanded',o);$('#'+b.getAttribute('aria-controls')).classList.toggle('o',o)});
+ $$('form.lead').forEach(f=>f.onsubmit=e=>{e.preventDefault();let ok=true;
+  const rule={ten:v=>v.trim().length>=2||'Vui lòng nhập tên của bạn.',
+   sdt:v=>/^(0|\+84)\d{9,10}$/.test(v.replace(/[\s.\-]/g,''))||'Số điện thoại chưa hợp lệ (ví dụ 0966 680 522).',
+   email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())||'Email chưa hợp lệ (ví dụ ten@email.com).'};
+  for(const n in rule){const i=f.elements[n],r=rule[n](i.value),w=i.closest('.f');w.classList.toggle('bad',r!==true);$('.er',w).textContent=r===true?'':r;if(r!==true){ok=false}}
+  if(!ok){f.querySelector('.bad input').focus();return}
+  const d=Object.fromEntries(new FormData(f));console.log('Đăng ký tư vấn:',d); /* TODO: gửi d tới backend / email / Google Sheet */
+  f.outerHTML=`<div class="ok" role="status"><h3>Cảm ơn ${d.ten.trim()}!</h3><p class="mut" style="margin-top:8px">ID+ đã nhận thông tin và sẽ liên hệ với bạn qua số ${d.sdt} sớm nhất.</p></div>`});
+}
+const menu=o=>{hd.classList.toggle('open',o);document.body.classList.toggle('lock',o);$('#bg').setAttribute('aria-expanded',o);$('#bg').setAttribute('aria-label',o?'Đóng menu':'Mở menu')};
+$('#bg').onclick=()=>menu(!hd.classList.contains('open'));
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+addEventListener('resize',()=>{if(innerWidth>980)menu(false)});
+addEventListener('scroll',()=>hd.classList.toggle('sc',scrollY>10),{passive:true});
+addEventListener('hashchange',go);
+$('#yr').textContent=new Date().getFullYear();
+go();
+</script>
+</body>
+</html>
