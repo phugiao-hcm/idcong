@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tên dự án | ID+</title>
+
+<link rel="icon" type="image/x-icon" href="../images/idcong.ico">
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="stylesheet" href="../assets/css/project-detail.css">
+</head>
+<body>
+  <!-- 2. Chỗ đặt menu -->
+<div data-include="../layouts/menu.html" data-current="#"></div>
+<main>
+<div class="ph cover" data-img="images/ct-bia.jpg"></div>
+<div class="head"><h1>Tên dự án</h1><span>Biệt thự</span><span>Năm</span></div>
+<div class="ph shot wide" tabindex="0" data-img="images/ct-1.jpg"></div>
+<div class="copy"><p>Đoạn giới thiệu chung về công trình: ý tưởng, tinh thần không gian và mong muốn của gia chủ.</p></div>
+<div class="ph shot wide" tabindex="0" data-img="images/ct-2.jpg"></div>
+<div class="copy"><p>Mô tả giải pháp thiết kế, công năng và sự kết nối giữa các thành viên trong gia đình.</p></div>
+<div class="ph shot wide" tabindex="0" data-img="images/ct-3.jpg"></div>
+<div class="copy"><p>Mô tả vật liệu, ánh sáng và thông gió tự nhiên.</p></div>
+<video src="../images/video.mp4" controls muted loop playsinline preload="metadata" poster="../images/video.jpg"></video>
+<div class="quad"><div class="ph shot" tabindex="0" data-img="images/ct-4.jpg"></div><div class="ph shot" tabindex="0" data-img="images/ct-5.jpg"></div><div class="ph shot" tabindex="0" data-img="images/ct-6.jpg"></div><div class="ph shot" tabindex="0" data-img="images/ct-7.jpg"></div></div>
+<div class="copy"><p>Mô tả sân vườn, cảnh quan và ngoại thất.</p></div>
+<h2>Phòng khách - Bếp</h2>
+<div class="gal"><div class="ph shot" tabindex="0" data-img="images/ct-khach-1.jpg"></div><div class="ph shot" tabindex="0" data-img="images/ct-khach-2.jpg"></div><div class="ph shot" tabindex="0" data-img="images/ct-khach-3.jpg"></div><div class="ph shot" tabindex="0" data-img="images/ct-khach-4.jpg"></div></div>
+<h2>Phòng ngủ</h2>
+<div class="gal"><div class="ph shot" tabindex="0" data-img="images/ct-ngu-1.jpg"></div><div class="ph shot" tabindex="0" data-img="images/ct-ngu-2.jpg"></div><div class="ph shot" tabindex="0" data-img="images/ct-ngu-3.jpg"></div><div class="ph shot" tabindex="0" data-img="images/ct-ngu-4.jpg"></div></div>
+<h2>Ngoại thất</h2>
+<div class="gal"><div class="ph shot" tabindex="0" data-img="images/ct-ngoai-1.jpg"></div><div class="ph shot" tabindex="0" data-img="images/ct-ngoai-2.jpg"></div><div class="ph shot" tabindex="0" data-img="images/ct-ngoai-3.jpg"></div><div class="ph shot" tabindex="0" data-img="images/ct-ngoai-4.jpg"></div></div>
+<h2>Bản vẽ</h2>
+<div class="gal"><div class="ph shot" tabindex="0" data-img="images/ct-banve-1.jpg"></div><div class="ph shot" tabindex="0" data-img="images/ct-banve-2.jpg"></div><div class="ph shot" tabindex="0" data-img="images/ct-banve-3.jpg"></div><div class="ph shot" tabindex="0" data-img="images/ct-banve-4.jpg"></div></div>
+
+<dl>
+  <div><dt>Thiết kế và thi công</dt><dd>ID+</dd></div>
+  <div><dt>Vị trí</dt><dd>Địa điểm công trình</dd></div>
+  <div><dt>Diện tích xây dựng</dt><dd>... m²</dd></div>
+</dl>
+<div class="more"><a class="btn" href="projects.html">Dự án khác</a></div>
+</main>
+<dialog id="box" aria-label="Xem ảnh lớn"><div></div><button onclick="this.parentElement.close()">Đóng ✕</button></dialog>
+<script>
+const box=document.getElementById("box");
+document.querySelectorAll(".shot").forEach(el=>{
+  const open=()=>{box.firstElementChild.style.setProperty("--img",el.style.getPropertyValue("--img"));box.showModal();};
+  el.onclick=open;
+  el.onkeydown=e=>e.key==="Enter"&&open();
+});
+box.onclick=e=>e.target!==box.querySelector("button")&&box.close();
+</script>
+
+<!-- 3. Script nạp menu (đặt cuối trang) -->
+<script src="../assets/config.js"></script>
+<script src="../assets/include.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dự án | ID+</title>
+
+<link rel="icon" type="image/x-icon" href="../images/idcong.ico">
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="stylesheet" href="../assets/css/projects.css">
+</head>
+<body>
+<!-- 2. Chỗ đặt menu -->
+<div data-include="../layouts/menu.html" data-current="projects.html"></div>
+<main class="works">
+  <a class="tile ph" data-cat="biet-thu" href="#" data-image="projects.legoCoffee">
+    <span>
+      <b class="body-text">Lego Coffee</b>2026
+    </span>
+  </a>
+  <a class="tile ph" data-cat="biet-thu" href="#" data-image="projects.mvilla">
+    <span>
+      <b class="body-text">M.Villa</b>2026
+    </span>
+  </a>
+  <a class="tile ph" data-cat="can-ho" href="#" data-image="projects.nhaMaiNgoi">
+    <span>
+      <b class="body-text">Nhà Mái Ngói</b>2026
+    </span>
+  </a>
+  <a class="tile ph" data-cat="can-ho" href="#" data-image="projects.phanRangVilla">
+    <span>
+      <b class="body-text">Phan Rang Villa</b>2026
+    </span>
+  </a>
+  <a class="tile ph" data-cat="nha-pho" href="#" data-image="projects.sculptHouse">
+    <span>
+      <b class="body-text">Sculpt House</b>2026
+    </span>
+  </a>
+  <a class="tile ph" data-cat="nha-pho" href="#" data-image="projects.sunsetSanato">
+    <span>
+      <b class="body-text">Sunset Sanato</b>2026
+    </span>
+  </a>
+  <a class="tile ph" data-cat="can-ho" href="#" data-image="projects.vungTauVilla">
+    <span>
+      <b class="body-text">Vũng Tàu Villa</b>2026
+    </span>
+  </a>
+</main>
+<script>
+function filter(){
+  const cat=location.hash.slice(1),known=document.querySelector('.tile[data-cat="'+CSS.escape(cat)+'"]');
+  document.querySelectorAll(".tile").forEach(t=>t.hidden=!!known&&t.dataset.cat!==cat);
+  document.querySelectorAll(".sub").forEach(a=>a.classList.toggle("on",a.hash==="#"+cat));
+}
+addEventListener("hashchange",filter);
+filter();
+</script>
+
+
+<!-- 3. Script nạp menu (đặt cuối trang) -->
+<script src="../assets/config.js"></script>
+<script src="../assets/include.js"></script>
+<script src="../assets/js/image-manager.js"></script>
+</body>
+</html>

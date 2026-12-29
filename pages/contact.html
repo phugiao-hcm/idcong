@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liên hệ | ID+</title>
+
+<link rel="icon" type="image/x-icon" href="../images/idcong.ico">
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="stylesheet" href="../assets/css/contact.css">
+<link rel="stylesheet" href="../assets/css/footer.css">
+
+</head>
+<body>
+<!-- 2. Chỗ đặt menu -->
+<div data-include="../layouts/menu.html" data-current="contact.html"></div>
+<main>
+  <h1 class="main-title">Liên hệ</h1>
+  <div class="contact">
+  <div>
+  <p class="body-text">Để lại thông tin, chúng tôi sẽ liên hệ lại với bạn.</p>
+  <form action="https://script.google.com/macros/s/AKfycbyBh1qXOKjcDIqWTbGuA9VgJchNzH0RgjEdTogREO8HNRj9myBJOUtg3oeBESUWU0c/exec" id="contact-form"  method="post" enctype="text/plain">
+    <label>Họ tên<input name="fullname" required></label>
+    <label>Số điện thoại<input name="phone" type="tel" required></label>
+    <label>Email<input name="email" type="email" autocomplete="email" required></label>
+    <label>Nội dung<textarea name="content" rows="5" maxlength="500"></textarea></label>
+    <button type="submit">Gửi</button>
+    <p id="form-status" class="body-text" role="status"></p>
+  </form>
+  </div>
+  <!-- Đổi vị trí: thay phần sau "q=" bằng địa chỉ của bạn -->
+  <iframe
+    title="Bản đồ vị trí ID+"
+    src="https://www.google.com/maps?q=256+Th%C3%ADch+Qu%E1%BA%A3ng+%C4%90%E1%BB%A9c%2C+P.+Th%E1%BB%A7+D%E1%BA%A7u+M%E1%BB%99t%2C+Tp.+H%E1%BB%93+Ch%C3%AD+Minh&output=embed"
+    width="100%"
+    height="400"
+    style="border:0"
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+    allowfullscreen></iframe>
+  </div>
+</main>
+
+<div data-include="../layouts/footer.html" data-current="contact.html"></div>
+
+<!-- 3. Script nạp menu (đặt cuối trang) -->
+<script src="../assets/config.js"></script>
+<script src="../assets/include.js"></script>
+
+</body>
+</html>
+
+
+<script>
+  (() => {
+    const form = document.getElementById('contact-form');
+    const button = form.querySelector('button');
+    const status = document.getElementById('form-status');
+  
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      button.disabled = true;
+      status.textContent = 'Đang gửi…';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new URLSearchParams(new FormData(form))
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error);
+        form.reset();
+        status.textContent = 'Đã gửi. Chúng tôi sẽ liên hệ lại với bạn.';
+      } catch (err) {
+        console.error(err);
+        status.textContent = 'Chưa gửi được. Vui lòng thử lại hoặc email kientrucxaydung@idcong.vn.';
+      } finally {
+        button.disabled = false;
+      }
+    });
+  })();
+  </script>
