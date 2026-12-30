@@ -1,3 +1,7 @@
+media:
+  input: assets/uploads
+  output: /assets/uploads
+  
 content:
   - name: image-map
     type: file
