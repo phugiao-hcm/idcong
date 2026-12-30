@@ -5,26 +5,26 @@
   },
   "home": {
     "hero": "/assets/uploads/home/banner.webp",
-    "about": "/assets/uploads/home/ve-chung-toi.png",
+    "about": "/assets/uploads/home/ve-chung-toi.webp",
     "projects": {
-      "mvilla": "/assets/uploads/home/m-villa.png",
-      "nhaMaiNgoi": "/assets/uploads/home/nha-mai-ngoi.png",
-      "phanRangVilla": "/assets/uploads/home/phan-rang-villa.png",
-      "sculptHouse": "/assets/uploads/home/sculpt-house.png",
-      "sunsetSanato": "/assets/uploads/home/sunset-sanato-bar.png",
+      "mvilla": "/assets/uploads/home/m-villa.webp",
+      "nhaMaiNgoi": "/assets/uploads/home/nha-mai-ngoi.webp",
+      "phanRangVilla": "/assets/uploads/home/phan-rang-villa.webp",
+      "sculptHouse": "/assets/uploads/home/sculpt-house.webp",
+      "sunsetSanato": "/assets/uploads/home/sunset-sanato-bar.webp",
       "vungTauVilla": "/assets/uploads/home/vung-tau-villa.webp",
-      "legoCoffee": "/assets/uploads/home/lego-coffee.png"
+      "legoCoffee": "/assets/uploads/home/lego-coffee.webp"
     },
-    "service": "/assets/uploads/home/dich-vu-1.png"
+    "service": "/assets/uploads/home/dich-vu-1.webp"
   },
   "projects": {
-    "mvilla": "/assets/uploads/home/m-villa.png",
-    "nhaMaiNgoi": "/assets/uploads/home/nha-mai-ngoi.png",
-    "phanRangVilla": "/assets/uploads/home/phan-rang-villa.png",
-    "sculptHouse": "/assets/uploads/home/sculpt-house.png",
-    "sunsetSanato": "/assets/uploads/home/sunset-sanato-bar.png",
+    "mvilla": "/assets/uploads/home/m-villa.webp",
+    "nhaMaiNgoi": "/assets/uploads/home/nha-mai-ngoi.webp",
+    "phanRangVilla": "/assets/uploads/home/phan-rang-villa.webp",
+    "sculptHouse": "/assets/uploads/home/sculpt-house.webp",
+    "sunsetSanato": "/assets/uploads/home/sunset-sanato-bar.webp",
     "vungTauVilla": "/assets/uploads/home/vung-tau-villa.webp",
-    "legoCoffee": "/assets/uploads/home/lego-coffee.png"
+    "legoCoffee": "/assets/uploads/home/lego-coffee.webp"
   },
   "about": {
     "hero": "/assets/uploads/about/banner.webp",
