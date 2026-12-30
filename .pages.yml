@@ -1,0 +1,93 @@
+content:
+  - name: image-map
+    type: file
+    path: assets/js/images.json
+    fields:
+      - name: common
+        type: object
+        fields:
+          - name: logo
+            type: image
+          - name: footer
+            type: image
+      - name: home
+        type: object
+        fields:
+          - name: hero
+            type: image
+          - name: about
+            type: image
+          - name: projects
+            type: object
+            fields:
+              - name: mvilla
+                type: image
+              - name: nhaMaiNgoi
+                type: image
+              - name: phanRangVilla
+                type: image
+              - name: sculptHouse
+                type: image
+              - name: sunsetSanato
+                type: image
+              - name: vungTauVilla
+                type: image
+              - name: legoCoffee
+                type: image
+          - name: service
+            type: image
+      - name: projects
+        type: object
+        fields:
+          - name: mvilla
+            type: image
+          - name: nhaMaiNgoi
+            type: image
+          - name: phanRangVilla
+            type: image
+          - name: sculptHouse
+            type: image
+          - name: sunsetSanato
+            type: image
+          - name: vungTauVilla
+            type: image
+          - name: legoCoffee
+            type: image
+      - name: projectDetail
+        type: object
+        fields:
+          - name: cover
+            type: image
+          - name: gallery
+            type: image
+            list: true
+      - name: about
+        type: object
+        fields:
+          - name: hero
+            type: image
+          - name: identity_1
+            type: image
+          - name: identity_2
+            type: image
+          - name: integrity
+            type: image
+          - name: creative
+            type: image
+          - name: sustainable
+            type: image
+          - name: team_1
+            type: image
+          - name: team_2
+            type: image
+          - name: team_3
+            type: image
+          - name: team_4
+            type: image
+          - name: team_5
+            type: image
+      - name: service
+        type: object
+        fields:
+          - name: hero
+            type: image
