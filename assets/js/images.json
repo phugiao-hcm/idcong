@@ -27,17 +27,17 @@
     "legoCoffee": "/assets/uploads/home/lego-coffee.png"
   },
   "about": {
-    "hero": "/assets/uploads/about/banner.png",
-    "identity_1": "/assets/uploads/about/ban-sac-1.png",
-    "identity_2": "/assets/uploads/about/ban-sac-2.png",
-    "integrity": "/assets/uploads/about/chinh-truc.png",
-    "creative": "/assets/uploads/about/sang-tao.png",
-    "sustainable": "/assets/uploads/about/ben-vung.png",
-    "team_1": "/assets/uploads/about/doi-ngu-1.jpg",
-    "team_2": "/assets/uploads/about/doi-ngu-2.jpg",
-    "team_3": "/assets/uploads/about/doi-ngu-3.jpg",
-    "team_4": "/assets/uploads/about/doi-ngu-4.jpg",
-    "team_5": "/assets/uploads/about/doi-ngu-3.jpg"
+    "hero": "/assets/uploads/about/banner.webp",
+    "identity_1": "/assets/uploads/about/ban-sac-1.webp",
+    "identity_2": "/assets/uploads/about/ban-sac-2.webp",
+    "integrity": "/assets/uploads/about/chinh-truc.webp",
+    "creative": "/assets/uploads/about/sang-tao.webp",
+    "sustainable": "/assets/uploads/about/ben-vung.webp",
+    "team_1": "/assets/uploads/about/doi-ngu-1.webp",
+    "team_2": "/assets/uploads/about/doi-ngu-2.webp",
+    "team_3": "/assets/uploads/about/doi-ngu-3.webp",
+    "team_4": "/assets/uploads/about/doi-ngu-4.webp",
+    "team_5": "/assets/uploads/about/doi-ngu-5.webp"
   },
   "service": {
     "hero": "/assets/uploads/service/xay-nha-tron-goi.png"
