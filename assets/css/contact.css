@@ -152,7 +152,7 @@ aside {
 aside .logo {
   display: block;
   text-align: center;
-  color: #2f6657;
+  color: #322218;
   margin-bottom: 56px;
 }
 
@@ -168,7 +168,7 @@ aside nav .sub {
 }
 
 aside nav a[aria-current] {
-  background: #2f6657;
+  background: #322218;
   color: #fff;
   padding: 0 5px;
 }
