@@ -38,6 +38,8 @@ content:
                 type: image
               - name: legoCoffee
                 type: image
+              - name: hienHouse
+                type: image
           - name: service
             type: image
       - name: projects
@@ -56,6 +58,8 @@ content:
           - name: vungTauVilla
             type: image
           - name: legoCoffee
+            type: image
+          - name: hienHouse
             type: image
       - name: projectDetail
         type: object
