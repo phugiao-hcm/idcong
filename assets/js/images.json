@@ -13,7 +13,8 @@
       "sculptHouse": "/assets/uploads/home/sculpt-house.webp",
       "sunsetSanato": "/assets/uploads/home/sunset-sanato-bar.webp",
       "vungTauVilla": "/assets/uploads/home/vung-tau-villa.webp",
-      "legoCoffee": "/assets/uploads/home/lego-coffee.webp"
+      "legoCoffee": "/assets/uploads/home/lego-coffee.webp",
+      "hienHouse": "/assets/uploads/home/hien-house.webp"
     },
     "service": "/assets/uploads/home/dich-vu-1.webp"
   },
@@ -24,7 +25,8 @@
     "sculptHouse": "/assets/uploads/home/sculpt-house.webp",
     "sunsetSanato": "/assets/uploads/home/sunset-sanato-bar.webp",
     "vungTauVilla": "/assets/uploads/home/vung-tau-villa.webp",
-    "legoCoffee": "/assets/uploads/home/lego-coffee.webp"
+    "legoCoffee": "/assets/uploads/home/lego-coffee.webp",
+    "hienHouse": "/assets/uploads/home/hien-house.webp"
   },
   "about": {
     "hero": "/assets/uploads/about/banner.webp",
@@ -40,6 +42,8 @@
     "team_5": "/assets/uploads/about/doi-ngu-5.webp"
   },
   "service": {
-    "hero": "/assets/uploads/service/xay-nha-tron-goi.webp"
+    "xay_nha_tron_goi": "/assets/uploads/service/xay-nha-tron-goi.webp",
+    "thiet_ke_kien_truc_noi_that": "/assets/uploads/service/thiet-ke-kien-truc-noi-that.webp",
+    "thi_cong_noi_that": "/assets/uploads/service/thi-cong-noi-that.webp"
   }
 }

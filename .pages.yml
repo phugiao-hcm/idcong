@@ -97,5 +97,9 @@ content:
       - name: service
         type: object
         fields:
-          - name: hero
+          - name: xay_nha_tron_goi
+            type: image
+          - name: thiet_ke_kien_truc_noi_that
+            type: image
+          - name: thi_cong_noi_that
             type: image
