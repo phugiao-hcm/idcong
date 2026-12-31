@@ -1,0 +1,17 @@
+RewriteEngine On
+
+# Địa chỉ mới mở file cũ
+RewriteRule ^vechungtoi$ pages/about.html [L]
+RewriteRule ^duan$ pages/projects.html [L]
+RewriteRule ^dichvu$ pages/service.html [L]
+RewriteRule ^lienhe$ pages/contact.html [L]
+
+# Ai vào địa chỉ cũ thì chuyển sang địa chỉ mới
+RewriteCond %{THE_REQUEST} \s/pages/about\.html
+RewriteRule ^ /vechungtoi [R=301,L]
+RewriteCond %{THE_REQUEST} \s/pages/projects\.html
+RewriteRule ^ /duan [R=301,L]
+RewriteCond %{THE_REQUEST} \s/pages/service\.html
+RewriteRule ^ /dichvu [R=301,L]
+RewriteCond %{THE_REQUEST} \s/pages/contact\.html
+RewriteRule ^ /lienhe [R=301,L]
