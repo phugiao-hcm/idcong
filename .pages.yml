@@ -360,29 +360,92 @@ content:
         label: Nội dung
         type: rich-text
 
+
   # ==========================================
-  # 5. DỊCH VỤ
+  # 5. DỊCH VỤ - SERVICE COLLECTION
   # ==========================================
   - name: services
     label: Dịch vụ
-    type: file
-    path: assets/content/services.json
+    type: collection
+    path: assets/content/services
+    filename: "{primary}.json"
+
+    view:
+      primary: title
+      fields:
+        - title
+        - category
+        - description
+
     fields:
+      # Thông tin cơ bản
+      - name: slug
+        label: Slug URL
+        type: string
+        required: true
+
       - name: title
+        label: Tên dịch vụ
+        type: string
+        required: true
+
+      - name: category
+        label: Danh mục
+        type: string
+
+      - name: shortDescription
+        label: Mô tả ngắn
+        type: text
+
+      # SEO
+      - name: seoTitle
         label: SEO Title
         type: string
+
       - name: description
         label: SEO Description
         type: text
+
+      - name: keywords
+        label: SEO Keywords
+        type: string
+
       - name: ogImage
         label: Social Image
         type: image
+
+      # Hình ảnh
+      - name: thumbnail
+        label: Ảnh đại diện
+        type: image
+
+      - name: cover
+        label: Ảnh bìa
+        type: image
+
+      - name: gallery
+        label: Thư viện ảnh
+        type: image
+        list: true
+
+      # Nội dung
       - name: heading
-        label: Tiêu đề
+        label: Tiêu đề nội dung
         type: string
+
       - name: content
-        label: Nội dung
+        label: Nội dung chi tiết
         type: rich-text
+
+      # Quyền hiển thị
+      - name: featured
+        label: Dịch vụ nổi bật
+        type: boolean
+
+      - name: order
+        label: Thứ tự hiển thị
+        type: number
+
 
   # ==========================================
   # 6. SEO WEBSITE
