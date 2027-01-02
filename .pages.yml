@@ -161,11 +161,13 @@ content:
   # ==========================================
   # 2. PAGE CONTENT - NỘI DUNG VÀ SEO CÁC TRANG
   # ==========================================
+  
   - name: page-content
     label: Nội dung website
     type: file
     path: assets/content/pages.json
     fields:
+      # HOME
       - name: home
         label: Trang chủ
         type: object
@@ -189,8 +191,9 @@ content:
             label: Nội dung
             type: rich-text
 
+      # ABOUT
       - name: about
-        label: Giới thiệu
+        label: Về chúng tôi
         type: object
         fields:
           - name: title
@@ -205,13 +208,134 @@ content:
           - name: ogImage
             label: Social Image
             type: image
-          - name: heading
-            label: Tiêu đề trang
-            type: string
-          - name: content
-            label: Nội dung
-            type: rich-text
 
+          - name: hero
+            label: Hero Section
+            type: object
+            fields:
+              - name: heading
+                label: Tiêu đề
+                type: string
+              - name: subheading
+                label: Tiêu đề phụ
+                type: text
+              - name: content
+                label: Nội dung
+                type: rich-text
+              - name: image
+                label: Hình ảnh
+                type: image
+
+          - name: introduction
+            label: Giới thiệu doanh nghiệp
+            type: object
+            fields:
+              - name: heading
+                label: Tiêu đề
+                type: string
+              - name: description
+                label: Mô tả
+                type: rich-text
+              - name: image
+                label: Hình ảnh
+                type: image
+
+          - name: vision
+            label: Tầm nhìn
+            type: object
+            fields:
+              - name: heading
+                label: Tiêu đề
+                type: string
+              - name: content
+                label: Nội dung
+                type: rich-text
+              - name: image
+                label: Hình ảnh
+                type: image
+
+          - name: mission
+            label: Sứ mệnh
+            type: object
+            fields:
+              - name: heading
+                label: Tiêu đề
+                type: string
+              - name: content
+                label: Nội dung
+                type: rich-text
+              - name: image
+                label: Hình ảnh
+                type: image
+
+          - name: coreValues
+            label: Giá trị cốt lõi
+            type: object
+            fields:
+              - name: heading
+                label: Tiêu đề
+                type: string
+              - name: description
+                label: Mô tả
+                type: text
+              - name: items
+                label: Danh sách giá trị
+                type: object
+                list: true
+                fields:
+                  - name: title
+                    label: Tên giá trị
+                    type: string
+                  - name: description
+                    label: Mô tả
+                    type: text
+                  - name: image
+                    label: Hình ảnh
+                    type: image
+
+          - name: team
+            label: Đội ngũ
+            type: object
+            fields:
+              - name: heading
+                label: Tiêu đề
+                type: string
+              - name: description
+                label: Mô tả
+                type: text
+              - name: members
+                label: Thành viên
+                type: object
+                list: true
+                fields:
+                  - name: name
+                    label: Họ tên
+                    type: string
+                  - name: position
+                    label: Chức vụ
+                    type: string
+                  - name: description
+                    label: Giới thiệu
+                    type: text
+                  - name: image
+                    label: Ảnh thành viên
+                    type: image
+
+          - name: closing
+            label: Phần kết
+            type: object
+            fields:
+              - name: heading
+                label: Tiêu đề
+                type: string
+              - name: content
+                label: Nội dung
+                type: rich-text
+              - name: image
+                label: Hình ảnh
+                type: image
+
+      # PROJECTS
       - name: projects
         label: Dự án
         type: object
@@ -235,6 +359,7 @@ content:
             label: Nội dung
             type: rich-text
 
+      # SERVICES
       - name: services
         label: Dịch vụ
         type: object
@@ -257,256 +382,4 @@ content:
           - name: content
             label: Nội dung
             type: rich-text
-
-  # ==========================================
-  # 3. PROJECT CONTENT - QUẢN LÝ TỪNG DỰ ÁN
-  # ==========================================
-  - name: project-content
-    label: Nội dung dự án
-    type: collection
-    path: assets/content/projects
-    filename: "{slug}.json"
-    view:
-      primary: title
-      fields:
-        - title
-        - category
-        - description
-    fields:
-      - name: slug
-        label: Slug URL
-        type: string
-        required: true
-
-      - name: title
-        label: Tên dự án
-        type: string
-        required: true
-
-      - name: category
-        label: Danh mục
-        type: string
-
-      - name: location
-        label: Địa điểm
-        type: string
-
-      - name: year
-        label: Năm hoàn thành
-        type: string
-
-      - name: area
-        label: Diện tích
-        type: string
-
-      - name: description
-        label: SEO Description
-        type: text
-
-      - name: keywords
-        label: SEO Keywords
-        type: string
-
-      - name: ogImage
-        label: Social Image
-        type: image
-
-      - name: cover
-        label: Ảnh đại diện dự án
-        type: image
-
-      - name: content
-        label: Nội dung dự án
-        type: rich-text
-
-      - name: gallery
-        label: Thư viện hình ảnh
-        type: image
-        list: true
-
-      - name: featured
-        label: Dự án nổi bật
-        type: boolean
-
-      - name: order
-        label: Thứ tự hiển thị
-        type: number
-
-        
-  # ==========================================
-  # 4. PAGE VỀ CHÚNG TÔI - NỘI DUNG VÀ SEO CÁC TRANG
-  # ==========================================
-      - name: about
-        label: Về chúng tôi
-        type: object
-        fields:
-          # SEO
-          - name: title
-            label: SEO Title
-            type: string
-
-          - name: description
-            label: SEO Description
-            type: text
-
-          - name: keywords
-            label: SEO Keywords
-            type: string
-
-          - name: ogImage
-            label: Social Image
-            type: image
-
-          # Hero section
-          - name: hero
-            label: Hero Section
-            type: object
-            fields:
-              - name: heading
-                label: Tiêu đề
-                type: string
-
-              - name: subheading
-                label: Tiêu đề phụ
-                type: text
-
-              - name: content
-                label: Nội dung giới thiệu
-                type: rich-text
-
-              - name: image
-                label: Hình ảnh
-                type: image
-
-          # Introduction
-          - name: introduction
-            label: Giới thiệu doanh nghiệp
-            type: object
-            fields:
-              - name: heading
-                label: Tiêu đề
-                type: string
-
-              - name: description
-                label: Mô tả
-                type: rich-text
-
-              - name: image
-                label: Hình ảnh
-                type: image
-
-          # Vision
-          - name: vision
-            label: Tầm nhìn
-            type: object
-            fields:
-              - name: heading
-                label: Tiêu đề
-                type: string
-
-              - name: content
-                label: Nội dung
-                type: rich-text
-
-              - name: image
-                label: Hình ảnh
-                type: image
-
-          # Mission
-          - name: mission
-            label: Sứ mệnh
-            type: object
-            fields:
-              - name: heading
-                label: Tiêu đề
-                type: string
-
-              - name: content
-                label: Nội dung
-                type: rich-text
-
-              - name: image
-                label: Hình ảnh
-                type: image
-
-          # Core values
-          - name: coreValues
-            label: Giá trị cốt lõi
-            type: object
-            fields:
-              - name: heading
-                label: Tiêu đề
-                type: string
-
-              - name: description
-                label: Mô tả
-                type: text
-
-              - name: items
-                label: Danh sách giá trị
-                type: object
-                list: true
-                fields:
-                  - name: title
-                    label: Tên giá trị
-                    type: string
-
-                  - name: description
-                    label: Mô tả
-                    type: text
-
-                  - name: image
-                    label: Hình ảnh
-                    type: image
-
-          # Team
-          - name: team
-            label: Đội ngũ
-            type: object
-            fields:
-              - name: heading
-                label: Tiêu đề
-                type: string
-
-              - name: description
-                label: Mô tả
-                type: text
-
-              - name: members
-                label: Thành viên
-                type: object
-                list: true
-                fields:
-                  - name: name
-                    label: Họ tên
-                    type: string
-
-                  - name: position
-                    label: Chức vụ
-                    type: string
-
-                  - name: description
-                    label: Giới thiệu
-                    type: text
-
-                  - name: image
-                    label: Ảnh thành viên
-                    type: image
-
-          # Closing section
-          - name: closing
-            label: Phần kết
-            type: object
-            fields:
-              - name: heading
-                label: Tiêu đề
-                type: string
-
-              - name: content
-                label: Nội dung
-                type: rich-text
-
-              - name: image
-                label: Hình ảnh
-                type: image
 
