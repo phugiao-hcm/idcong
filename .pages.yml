@@ -331,3 +331,182 @@ content:
       - name: order
         label: Thứ tự hiển thị
         type: number
+
+        
+  # ==========================================
+  # 4. PAGE VỀ CHÚNG TÔI - NỘI DUNG VÀ SEO CÁC TRANG
+  # ==========================================
+      - name: about
+        label: Về chúng tôi
+        type: object
+        fields:
+          # SEO
+          - name: title
+            label: SEO Title
+            type: string
+
+          - name: description
+            label: SEO Description
+            type: text
+
+          - name: keywords
+            label: SEO Keywords
+            type: string
+
+          - name: ogImage
+            label: Social Image
+            type: image
+
+          # Hero section
+          - name: hero
+            label: Hero Section
+            type: object
+            fields:
+              - name: heading
+                label: Tiêu đề
+                type: string
+
+              - name: subheading
+                label: Tiêu đề phụ
+                type: text
+
+              - name: content
+                label: Nội dung giới thiệu
+                type: rich-text
+
+              - name: image
+                label: Hình ảnh
+                type: image
+
+          # Introduction
+          - name: introduction
+            label: Giới thiệu doanh nghiệp
+            type: object
+            fields:
+              - name: heading
+                label: Tiêu đề
+                type: string
+
+              - name: description
+                label: Mô tả
+                type: rich-text
+
+              - name: image
+                label: Hình ảnh
+                type: image
+
+          # Vision
+          - name: vision
+            label: Tầm nhìn
+            type: object
+            fields:
+              - name: heading
+                label: Tiêu đề
+                type: string
+
+              - name: content
+                label: Nội dung
+                type: rich-text
+
+              - name: image
+                label: Hình ảnh
+                type: image
+
+          # Mission
+          - name: mission
+            label: Sứ mệnh
+            type: object
+            fields:
+              - name: heading
+                label: Tiêu đề
+                type: string
+
+              - name: content
+                label: Nội dung
+                type: rich-text
+
+              - name: image
+                label: Hình ảnh
+                type: image
+
+          # Core values
+          - name: coreValues
+            label: Giá trị cốt lõi
+            type: object
+            fields:
+              - name: heading
+                label: Tiêu đề
+                type: string
+
+              - name: description
+                label: Mô tả
+                type: text
+
+              - name: items
+                label: Danh sách giá trị
+                type: object
+                list: true
+                fields:
+                  - name: title
+                    label: Tên giá trị
+                    type: string
+
+                  - name: description
+                    label: Mô tả
+                    type: text
+
+                  - name: image
+                    label: Hình ảnh
+                    type: image
+
+          # Team
+          - name: team
+            label: Đội ngũ
+            type: object
+            fields:
+              - name: heading
+                label: Tiêu đề
+                type: string
+
+              - name: description
+                label: Mô tả
+                type: text
+
+              - name: members
+                label: Thành viên
+                type: object
+                list: true
+                fields:
+                  - name: name
+                    label: Họ tên
+                    type: string
+
+                  - name: position
+                    label: Chức vụ
+                    type: string
+
+                  - name: description
+                    label: Giới thiệu
+                    type: text
+
+                  - name: image
+                    label: Ảnh thành viên
+                    type: image
+
+          # Closing section
+          - name: closing
+            label: Phần kết
+            type: object
+            fields:
+              - name: heading
+                label: Tiêu đề
+                type: string
+
+              - name: content
+                label: Nội dung
+                type: rich-text
+
+              - name: image
+                label: Hình ảnh
+                type: image
+
