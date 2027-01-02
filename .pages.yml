@@ -1,105 +1,333 @@
+
 media:
   input: assets/uploads
   output: /assets/uploads
-  
+
 content:
+  # ==========================================
+  # 1. IMAGE MAP - QUẢN LÝ HÌNH ẢNH TOÀN WEBSITE
+  # ==========================================
   - name: image-map
+    label: Quản lý hình ảnh
     type: file
     path: assets/js/images.json
     fields:
       - name: common
+        label: Hình ảnh chung
         type: object
         fields:
           - name: logo
+            label: Logo
             type: image
           - name: footer
+            label: Footer
             type: image
+
       - name: home
+        label: Trang chủ
         type: object
         fields:
           - name: hero
+            label: Hero Banner
             type: image
           - name: about
+            label: Giới thiệu
             type: image
           - name: projects
+            label: Dự án nổi bật
             type: object
             fields:
               - name: mvilla
+                label: M Villa
                 type: image
               - name: nhaMaiNgoi
+                label: Nhà Mái Ngói
                 type: image
               - name: phanRangVilla
+                label: Phan Rang Villa
                 type: image
               - name: sculptHouse
+                label: Sculpt House
                 type: image
               - name: sunsetSanato
+                label: Sunset Sanato
                 type: image
               - name: vungTauVilla
+                label: Vũng Tàu Villa
                 type: image
               - name: legoCoffee
+                label: Lego Coffee
                 type: image
               - name: hienHouse
+                label: Hiên House
                 type: image
           - name: service
+            label: Dịch vụ
             type: image
+
       - name: projects
+        label: Trang dự án
         type: object
         fields:
           - name: mvilla
+            label: M Villa
             type: image
           - name: nhaMaiNgoi
+            label: Nhà Mái Ngói
             type: image
           - name: phanRangVilla
+            label: Phan Rang Villa
             type: image
           - name: sculptHouse
+            label: Sculpt House
             type: image
           - name: sunsetSanato
+            label: Sunset Sanato
             type: image
           - name: vungTauVilla
+            label: Vũng Tàu Villa
             type: image
           - name: legoCoffee
+            label: Lego Coffee
             type: image
           - name: hienHouse
+            label: Hiên House
             type: image
+
       - name: projectDetail
+        label: Chi tiết dự án
         type: object
         fields:
           - name: cover
+            label: Ảnh bìa
             type: image
           - name: gallery
+            label: Thư viện ảnh
             type: image
             list: true
+
       - name: about
+        label: Trang giới thiệu
         type: object
         fields:
           - name: hero
+            label: Hero
             type: image
           - name: identity_1
+            label: Identity 1
             type: image
           - name: identity_2
+            label: Identity 2
             type: image
           - name: integrity
+            label: Integrity
             type: image
           - name: creative
+            label: Creative
             type: image
           - name: sustainable
+            label: Sustainable
             type: image
           - name: team_1
+            label: Team 1
             type: image
           - name: team_2
+            label: Team 2
             type: image
           - name: team_3
+            label: Team 3
             type: image
           - name: team_4
+            label: Team 4
             type: image
           - name: team_5
+            label: Team 5
             type: image
+
       - name: service
+        label: Trang dịch vụ
         type: object
         fields:
           - name: xay_nha_tron_goi
+            label: Xây nhà trọn gói
             type: image
           - name: thiet_ke_kien_truc_noi_that
+            label: Thiết kế kiến trúc nội thất
             type: image
           - name: thi_cong_noi_that
+            label: Thi công nội thất
             type: image
+
+  # ==========================================
+  # 2. PAGE CONTENT - NỘI DUNG VÀ SEO CÁC TRANG
+  # ==========================================
+  - name: page-content
+    label: Nội dung website
+    type: file
+    path: assets/content/pages.json
+    fields:
+      - name: home
+        label: Trang chủ
+        type: object
+        fields:
+          - name: title
+            label: SEO Title
+            type: string
+          - name: description
+            label: SEO Description
+            type: text
+          - name: keywords
+            label: SEO Keywords
+            type: string
+          - name: ogImage
+            label: Social Image
+            type: image
+          - name: heading
+            label: Tiêu đề trang
+            type: string
+          - name: content
+            label: Nội dung
+            type: rich-text
+
+      - name: about
+        label: Giới thiệu
+        type: object
+        fields:
+          - name: title
+            label: SEO Title
+            type: string
+          - name: description
+            label: SEO Description
+            type: text
+          - name: keywords
+            label: SEO Keywords
+            type: string
+          - name: ogImage
+            label: Social Image
+            type: image
+          - name: heading
+            label: Tiêu đề trang
+            type: string
+          - name: content
+            label: Nội dung
+            type: rich-text
+
+      - name: projects
+        label: Dự án
+        type: object
+        fields:
+          - name: title
+            label: SEO Title
+            type: string
+          - name: description
+            label: SEO Description
+            type: text
+          - name: keywords
+            label: SEO Keywords
+            type: string
+          - name: ogImage
+            label: Social Image
+            type: image
+          - name: heading
+            label: Tiêu đề trang
+            type: string
+          - name: content
+            label: Nội dung
+            type: rich-text
+
+      - name: services
+        label: Dịch vụ
+        type: object
+        fields:
+          - name: title
+            label: SEO Title
+            type: string
+          - name: description
+            label: SEO Description
+            type: text
+          - name: keywords
+            label: SEO Keywords
+            type: string
+          - name: ogImage
+            label: Social Image
+            type: image
+          - name: heading
+            label: Tiêu đề trang
+            type: string
+          - name: content
+            label: Nội dung
+            type: rich-text
+
+  # ==========================================
+  # 3. PROJECT CONTENT - QUẢN LÝ TỪNG DỰ ÁN
+  # ==========================================
+  - name: project-content
+    label: Nội dung dự án
+    type: collection
+    path: assets/content/projects
+    filename: "{slug}.json"
+    view:
+      primary: title
+      fields:
+        - title
+        - category
+        - description
+    fields:
+      - name: slug
+        label: Slug URL
+        type: string
+        required: true
+
+      - name: title
+        label: Tên dự án
+        type: string
+        required: true
+
+      - name: category
+        label: Danh mục
+        type: string
+
+      - name: location
+        label: Địa điểm
+        type: string
+
+      - name: year
+        label: Năm hoàn thành
+        type: string
+
+      - name: area
+        label: Diện tích
+        type: string
+
+      - name: description
+        label: SEO Description
+        type: text
+
+      - name: keywords
+        label: SEO Keywords
+        type: string
+
+      - name: ogImage
+        label: Social Image
+        type: image
+
+      - name: cover
+        label: Ảnh đại diện dự án
+        type: image
+
+      - name: content
+        label: Nội dung dự án
+        type: rich-text
+
+      - name: gallery
+        label: Thư viện hình ảnh
+        type: image
+        list: true
+
+      - name: featured
+        label: Dự án nổi bật
+        type: boolean
+
+      - name: order
+        label: Thứ tự hiển thị
+        type: number
